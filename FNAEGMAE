@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Launcher</title>
+</head>
+<body style="margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background:#111;">
+
+<button onclick="openGame()" style="padding:15px 30px; font-size:18px; cursor:pointer;">
+    Play Game
+</button>
+
+<script>
+function openGame() {
+
+    // Open blank tab (allowed because it's inside click)
+    var newTab = window.open("about:blank", "_blank");
+
+    // Inject full HTML
+    newTab.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Game</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <style>
+                html, body {
+                    margin: 0;
+                    padding: 0;
+                    height: 100%;
+                    background: black;
+                    overflow: hidden;
+                }
+                iframe {
+                    width: 100%;
+                    height: 100%;
+                    border: none;
+                }
+            </style>
+        </head>
+        <body>
+            <iframe id="gameFrame"
+                src="https://fivenightsatepsteins.org/fivenightsatepsteins-online/embed"
+                allowfullscreen>
+            </iframe>
+
+            <script>
+                function goFullscreen() {
+                    const elem = document.documentElement;
+                    if (elem.requestFullscreen) {
+                        elem.requestFullscreen();
+                    } else if (elem.webkitRequestFullscreen) {
+                        elem.webkitRequestFullscreen();
+                    } else if (elem.msRequestFullscreen) {
+                        elem.msRequestFullscreen();
+                    }
+                }
+
+                // Auto fullscreen on load
+                window.onload = goFullscreen;
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    newTab.document.close();
+}
+</script>
+
+</body>
+</html>
